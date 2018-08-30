@@ -5,7 +5,8 @@ I use a pair of extension tags x:Scene and x:Topic to control active Dialogs and
 Both Scene and Topic work the same way. You can Set, Add, or Remove a value. Add simply adds the value to the list of active items, and Remove simply removes it. Set is a little more complicated. Set will split the value on the last '.' and use the left hand side as a "category". Set removes every item in the list (Dialogs or Contexts) with a matching category and then adds the entire value being Set to the list. 
 
 For example assuming nothing active to start...
-```xml<x:Topic Set="Family.dinnertime">    // topics: Family.dinnertime
+```xml
+<x:Topic Set="Family.dinnertime">    // topics: Family.dinnertime
 <x:Topic Set="Work.latenight">       // topics: Family.dinnertime,Work.latenight
 <x:Topic Add="Family.schoolplay">    // topics: Family.dinnertime,Work.latenight,Family.schoolplay
 <x:Topic Set="Family.doghouse">      // topics: Work.latenight,Family.doghouse
