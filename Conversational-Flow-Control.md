@@ -1,5 +1,31 @@
 In the games this platform is intended for, instead of navigating through rooms, one would navigate through the conversation. The basic construct is a Dialog. These contain major discussion lines. Within Dialogs, Intents form the conversational exchanges. These Intents are only "visible" if the Dialog is active. Additionally, Intents containing Context tags are only visible if both the Dialog is active and the Context is active. Any number of Dialogs and Contexts can be active at the same time. Dialogs allow the author to add or remove entire discussion lines as the story progresses while Contexts can control the player's way through a given Dialog.
 
+```xml
+  ...
+  <Dialog Name="Scene.Intro" Domain="Scene.Intro">
+    <Intent Name="mustBeWorking">
+      <Expression Value="@sys.text" />
+      <Context Name="Question.Working" />
+      <Response Text="will u Help me pls">
+        <x:Topic Set="Question.HelpMe" />
+      </Response>
+    </Intent>
+    
+    <Intent Name="helpYes">
+      <Context Name="Question.HelpMe" />
+      <Expression Value="@sys.positive" />
+      <Expression Value="how" />
+      <Expression Value="what do you" />
+      <Expression Value="with what" />
+      <Response Text="thx so much. i will contact you soon|UNTIL:17:00|DELAYED RU THERE">
+        <x:Topic Set="Question.2munichDelayedLoopback" />
+      </Response>
+    </Intent>
+    ...
+  </Dialog>
+  ...
+```
+
 I use a pair of extension tags x:Scene and x:Topic to control active Dialogs and Contexts. I admit the language is a little choppy, x:Scene for Dialogs and x:Topic for Contexts but this may eventually all be hidden by a precompiler anyway. 
 
 Both Scene and Topic work the same way. You can Set, Add, or Remove a value. Add simply adds the value to the list of active items, and Remove simply removes it. Set is a little more complicated. Set will split the value on the last '.' and use the left hand side as a "category". Set removes every item in the list (Dialogs or Contexts) with a matching category and then adds the entire value being Set to the list. 
