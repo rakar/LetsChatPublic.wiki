@@ -9,7 +9,7 @@ Key factors defining the games I'm primarily aiming for:
 * Additionally, real-time pacing means that the player may not respond immediately. This may or may not have dramatic impact on the outcome of game, as it might in real life. 
 * I anticipate sparse interactions with possibly a flurry of messages back and forth followed by a gap before the next flurry. 
 * I think the game should strive to use as much natural language as possible, although the abbreviated form of the medium and clever crafting would drive the user toward “predictable” responses. 
-* Unlike classic games in which you play someone else for a while, since the game is in your life, not the other way around, you are you, maybe just a little better, or a little worse.
+* Unlike classic games in which you play someone else for a while, since the game is in your life, not the other way around, you are you, maybe just a little better or a little worse.
 
 ### Project Status:
 Much of the practical messaging infrastructure is in place and currently the development emphasis is on initial concept testing and game development process questions. This wiki is in its infancy, but I hope to use it as a place to develop the approaches and documentation for this project. 
