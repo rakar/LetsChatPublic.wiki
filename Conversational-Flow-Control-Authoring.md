@@ -1,11 +1,12 @@
 I am in the process of developing a syntax for authoring conversational games. I have a workable system based on XML (SIML) in combination with the platform and some extension tags can produce a game. But there needs to be an easier format for content authors to use and an authoring system that allows play through and testing. I will start to layout a proposed syntax here. 
 
 In the previous abstract I identified several elements defining the conversation:
-Scenes which contain collections of exchanges.
-Intents (single exchanges) containing a collection of possible utterances and a single response.
-Topics which filter what exchanges are active within a scene.
-Facts which represent knowledge acquired through a discussion.
-Coverage which is the need for facts to be know before a scene can proceed. 
+* Scenes which contain collections of exchanges.
+* Intents (single exchanges) containing a collection of possible utterances and a single response.
+* Topics which filter what exchanges are active within a scene.
+* Facts which represent knowledge acquired through a discussion.
+* Coverage which is the need for facts to be know before a scene can proceed. 
+
 In the text below I will be experimenting with a format to express these elements in a way that an author might find more manageable than writing in XML. Comments will be denoted with "//". "..." indicates omitted dialogue.  
 
 Here is an "in work" sample: 
@@ -40,7 +41,9 @@ NPC: Hey, Jailer! That wasn't me! It looked like something hit your drone. [adds
 // then "who is this", the first response would be 
 // "the same person..." and the last3Days topic would be activated, 
 // the second response would be "As in ..." and the theRealMe topic
-// would be activated. 
+// would be activated. Other commands like Random, Select, and other 
+// conditionals are available in the XML and will need to be 
+// specified in the authoring system. 
 Scene: Intro 
 Player: who is this? | who are you?
 NPC:
@@ -49,6 +52,8 @@ The same person I've been for the last 3 days [adds topic last3Days]
 As in who is the real me? [adds topic theRealMe]
 
 // this starts a new Intent within the Intro scene.
+// The "|" character is a list separator. 
+// Multiple P: clauses would also be acceptable.
 // Two facts are added if this intent is triggered.
 // The fact that the NPC is a prisoner and the 
 // fact that their prisonerID is 82938434. This highlights
@@ -74,11 +79,11 @@ Player: why are you a prisoner?
 Topic: Prisoner
 ...
 
-// in the Requires: tag below, two facts would need to exist, 
+// The Requires: tags below, indicate that two facts would need to exist, 
 // prisoner and survivalPack with a value of raft. 
-// if prisoner fails, then the CrossRiver~prisoner would 
-// be activated (since it was explicitly defined)
-// if survivalPack(raft) fails, then an automatically 
+// If prisoner fails, then the CrossRiver~prisoner would 
+// be activated (since it was explicitly defined).
+// If survivalPack(raft) fails, then an automatically 
 // created scene with the P: clauses of CrossRiver and 
 // merged with whatever follows "survivalPack(Raft):" as
 // the result or NPC: clause.
