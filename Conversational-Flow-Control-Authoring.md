@@ -26,9 +26,10 @@ Here is an "in work" sample:
 // In "adds scenes" or "adds topics" the words scene and scenes would
 // be interchangeable as would the words topic and topics. 
 // One could also remove scenes and topics. 
+// Adding topic xyz also removes the topic ~xyz and removing a topic xyz also adds the topic ~xyz. 
 
 Scene: FIRSTCONTACT
-NPC: Hey, Jailer! That wasn't me! It looked like something hit your drone. [adds scenes General, Intro; adds topic Drone]
+NPC: Hey, Jailer! That wasn't me! It looked like something hit your drone. [adds scenes General, Intro; adds topic Drone; removes topic survivalPackRaft, prisoner]
 
 // A new scene starts.
 // Player: and P: are interchangeable and start every 
@@ -67,40 +68,32 @@ NPC: you know who I am. I'm prisoner 82938434 [adds topic Prisoner; adds fact pr
 Player: why did you contact me
 NPC: look, i told you i didn't do anything. Banishment is bad enough, I'm certainly not looking for summary execution! [adds topics Banishment,Execution]
 
-Player: I don't know anything about a drone 
 Topic: Drone
-NPC: that's ridiculous. It's not like I can just dial anyone I want. I type in the communicator, it relays to the drone, and the drone contacts its operator - you. 
+player: I don't know anything about a drone 
+npc: that's ridiculous. It's not like I can just dial anyone I want. I type in the communicator, it relays to the drone, and the drone contacts its operator - you. 
+p: tell me about the drone | what drone
+npc: The surveillance drone that's been circling over my head. my Escort. Your damn killer drone.
 
-P: tell me about the drone | what drone
-Topic: Drone
-NPC: The surveillance drone that's been circling over my head. my Escort. Your damn killer drone.
-
-Player: why are you a prisoner?
 Topic: Prisoner
+Player: why are you a prisoner?
 ...
 
-// The Requires: tags below, indicate that two facts would need to exist, 
-// prisoner and survivalPack with a value of raft. 
-// If prisoner fails, then the CrossRiver~prisoner would 
-// be activated (since it was explicitly defined).
-// If survivalPack(raft) fails, then an automatically 
-// created scene with the P: clauses of CrossRiver and 
-// merged with whatever follows "survivalPack(Raft):" as
-// the result or NPC: clause.
 scene: CrossRiver
-requires: prisoner 
-requires: survivalPack(Raft):shouldn't we check the survival kit first?
+topic: prisoner 
 P: You must swim across the river. | cross river
 N: The current is too strong.
+P: is there a bridge across the river
 ... 
 
-scene: CrossRiver~prisoner
+topic: ~prisoner
 P: You must swim across the river. | cross river
 N: Who made you the boss of me?
 p: what's your name
 n: Prisoner 82938434. Okay, so what do you want me to do? [adds topic Prisoner; adds fact prisoner, prisonerID(82938434)]
 
-
+topic: ~survivalPackRaft
+P: You must swim across the river. | cross river
+N: shouldn't we check the survival kit first?
 ...
 
 ```
